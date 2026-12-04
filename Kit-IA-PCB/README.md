@@ -6,7 +6,7 @@ avances, trabajar con KiCad y revisar los archivos antes de preparar la fabricac
 Podés empezar sin saber programar ni usar IA. Las decisiones técnicas se explican;
 podés responder **«no sé»**.
 
-Versión del kit: **1.8.0**.
+Versión del kit: **1.8.1**.
 
 ## Tu primera vez: empezá acá
 
@@ -75,8 +75,8 @@ Si preferís consola, podés saltear VS Code y seguir
 ### 3. Prepará una carpeta para tu producto
 
 1. En el Explorador de Windows creá una carpeta llamada **Mi-Destellador**.
-2. Descargá el ZIP del kit desde la distribución que te compartieron y elegí
-   **Extraer todo**. Copiá la carpeta extraída **Kit-IA-PCB** dentro de **Mi-Destellador**.
+2. [Descargá el ZIP del kit](https://github.com/gabriels1289/Kit-IA-PCB-Descargas/releases/download/v1.8.1/Kit-IA-PCB-1.8.1.zip) y elegí **Extraer todo**.
+   Copiá la carpeta extraída **Kit-IA-PCB** dentro de **Mi-Destellador**.
 3. Abrí **Mi-Destellador → Kit-IA-PCB**. Tenés que ver **INICIAR.cmd** y **README.html**.
    Si quedaron dos carpetas Kit-IA-PCB anidadas, conservá un solo nivel.
 4. En VS Code elegí **Archivo → Abrir carpeta** y seleccioná **Mi-Destellador**.
@@ -493,7 +493,7 @@ la raíz. Ese primer mensaje o el iniciador establece los archivos de entrada; l
 siguientes sesiones ya pueden empezar con «retomá el proyecto».
 
 Para distribuir una copia limpia, ejecutar python scripts/export_kit.py en el kit:
-crea dist/Kit-IA-PCB-1.8.0.zip sin cachés, entornos ni .git anidado. Descomprimir ese ZIP
+crea dist/Kit-IA-PCB-1.8.1.zip sin cachés, entornos ni .git anidado. Descomprimir ese ZIP
 dentro de la carpeta del producto también sirve para el paso 3. La guía IPC ya está
 resumida en rules; el PDF educativo original no se incluye salvo --include-sources.
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="readme-sha256" content="38218c8403e81bc7d90fc5529a1ff94dab7136e0f44ab83261970146c104d568"><title>Kit IA PCB · Guía de uso</title><style>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="readme-sha256" content="51f92373b54056f7c5b0707e85bd460370ce7971f33a4c820b88a605ffe19739"><title>Kit IA PCB · Guía de uso</title><style>
 :root{--paper:#fbfaf5;--ink:#21382e;--muted:#607268;--line:#dce3d9;--accent:#236a4b;--code:#142b22}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -27,7 +27,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding-top:20px;color:v
 @media print{body{background:white;color:black;font-size:11pt}.shell{display:block;padding:0}aside,.eyebrow,.copy{display:none}
 h1{font-size:28pt}h2{font-size:18pt;break-after:avoid}pre{white-space:pre-wrap;background:#f1f1f1;color:black}table{font-size:10pt}
 .table-scroll{overflow:visible}a{color:black}footer{font-size:9pt}}
-</style></head><body><div class="shell"><aside><div class="brand">Kit IA PCB</div><span class="version">Versión 1.8.0</span><nav aria-label="Contenido"><div class="toc">
+</style></head><body><div class="shell"><aside><div class="brand">Kit IA PCB</div><span class="version">Versión 1.8.1</span><nav aria-label="Contenido"><div class="toc">
 <ul>
 <li><a href="#tu-primera-vez-empeza-aca">Tu primera vez: empezá acá</a><ul>
 <li><a href="#1-elegi-donde-conversar">1. Elegí dónde conversar</a></li>
@@ -70,7 +70,7 @@ Claude Code de Anthropic</strong>. El kit les da instrucciones para preguntar, g
 avances, trabajar con KiCad y revisar los archivos antes de preparar la fabricación.
 Podés empezar sin saber programar ni usar IA. Las decisiones técnicas se explican;
 podés responder <strong>«no sé»</strong>.</p>
-<p>Versión del kit: <strong>1.8.0</strong>.</p>
+<p>Versión del kit: <strong>1.8.1</strong>.</p>
 <h2 id="tu-primera-vez-empeza-aca">Tu primera vez: empezá acá</h2>
 <p><strong>Objetivo de este recorrido:</strong> abrir el chat de tu producto, dejar el entorno
 comprobado y contar tu idea. El primer resultado es un plan y preguntas claras.
@@ -155,8 +155,8 @@ Los colores, botones y textos pueden variar con la versión o el idioma.</p>
 <h3 id="3-prepara-una-carpeta-para-tu-producto">3. Prepará una carpeta para tu producto</h3>
 <ol>
 <li>En el Explorador de Windows creá una carpeta llamada <strong>Mi-Destellador</strong>.</li>
-<li>Descargá el ZIP del kit desde la distribución que te compartieron y elegí
-   <strong>Extraer todo</strong>. Copiá la carpeta extraída <strong>Kit-IA-PCB</strong> dentro de <strong>Mi-Destellador</strong>.</li>
+<li><a href="https://github.com/gabriels1289/Kit-IA-PCB-Descargas/releases/download/v1.8.1/Kit-IA-PCB-1.8.1.zip">Descargá el ZIP del kit</a> y elegí <strong>Extraer todo</strong>.
+   Copiá la carpeta extraída <strong>Kit-IA-PCB</strong> dentro de <strong>Mi-Destellador</strong>.</li>
 <li>Abrí <strong>Mi-Destellador → Kit-IA-PCB</strong>. Tenés que ver <strong>INICIAR.cmd</strong> y <strong>README.html</strong>.
    Si quedaron dos carpetas Kit-IA-PCB anidadas, conservá un solo nivel.</li>
 <li>En VS Code elegí <strong>Archivo → Abrir carpeta</strong> y seleccioná <strong>Mi-Destellador</strong>.</li>
@@ -601,7 +601,7 @@ la configuración y después preguntame qué producto quiero hacer.
 la raíz. Ese primer mensaje o el iniciador establece los archivos de entrada; las
 siguientes sesiones ya pueden empezar con «retomá el proyecto».</p>
 <p>Para distribuir una copia limpia, ejecutar python scripts/export_kit.py en el kit:
-crea dist/Kit-IA-PCB-1.8.0.zip sin cachés, entornos ni .git anidado. Descomprimir ese ZIP
+crea dist/Kit-IA-PCB-1.8.1.zip sin cachés, entornos ni .git anidado. Descomprimir ese ZIP
 dentro de la carpeta del producto también sirve para el paso 3. La guía IPC ya está
 resumida en rules; el PDF educativo original no se incluye salvo --include-sources.</p>
 <h2 id="que-incluye">Qué incluye</h2>

@@ -14,6 +14,17 @@ Conservar las entradas y paquetes de versiones anteriores.
 
 Sin cambios pendientes.
 
+## [1.8.1] — 2026-12-04
+
+- Instrucción de descarga simplificada: «Descargá el ZIP del kit» enlaza directamente
+  al ZIP público de esta versión. HTML y paquete actualizados juntos.
+- Portada pública basada en el README completo del kit, con enlaces e imágenes
+  adaptados a su ubicación en el repositorio de descargas.
+  [Cierre y verificación](docs/development/2026-12-04-readme-distribution.md).
+- Distribución pública separada para estudiantes: portada de inicio, ZIP 1.8.0 y
+  manifiesto; repositorio archivado para impedir interacciones y escrituras.
+  [Cierre de publicación](docs/development/2026-12-04-public-distribution.md).
+
 ## [1.8.0] — 2026-12-04
 
 - UAMES: un archivo versionado por registro (sin conflictos entre ramas), `note`, `brief`,
