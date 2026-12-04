@@ -1,0 +1,405 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:uames:record:1",
+  "title": "UAMES record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "revision",
+    "createdAt",
+    "lastValidatedAt",
+    "origin",
+    "domain",
+    "specialty",
+    "kit",
+    "project",
+    "agent",
+    "run",
+    "scope",
+    "kind",
+    "category",
+    "tags",
+    "signals",
+    "subject",
+    "title",
+    "problem",
+    "conditions",
+    "rootCause",
+    "proposedCorrection",
+    "appliedCorrection",
+    "observedResult",
+    "rule",
+    "evidence",
+    "verification",
+    "state",
+    "sensitivity",
+    "approval",
+    "author",
+    "relations",
+    "reviewAfter",
+    "obsolescence",
+    "proposal"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "L-[a-f0-9]{32}"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "createdAt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "lastValidatedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "origin": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "domain": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1
+    },
+    "specialty": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "kit": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "project": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "agent": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "run": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "scope": {
+      "type": "string",
+      "enum": [
+        "universal",
+        "domain",
+        "kit",
+        "project",
+        "agent",
+        "execution"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "learning",
+        "failure",
+        "success",
+        "decision",
+        "knowledge-gap",
+        "improvement"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "observation",
+        "hypothesis",
+        "reasoning",
+        "execution",
+        "tool",
+        "integration",
+        "validation",
+        "interpretation",
+        "environment",
+        "insufficient-information",
+        "success",
+        "decision",
+        "gap",
+        "improvement"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "uniqueItems": true
+    },
+    "signals": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "uniqueItems": true
+    },
+    "subject": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1
+    },
+    "problem": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "conditions": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "rootCause": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "proposedCorrection": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "appliedCorrection": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "observedResult": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "rule": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "artifact",
+          "sha256",
+          "validator",
+          "result",
+          "limitations"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "artifact": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "[a-f0-9]{64}"
+          },
+          "validator": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "passed",
+              "failed",
+              "inconclusive"
+            ]
+          },
+          "limitations": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "string",
+      "enum": [
+        "observation",
+        "hypothesis",
+        "evidence",
+        "verified"
+      ]
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "candidate",
+        "investigating",
+        "validated",
+        "approved",
+        "rejected",
+        "superseded",
+        "deprecated"
+      ]
+    },
+    "sensitivity": {
+      "type": "string",
+      "enum": [
+        "private",
+        "internal",
+        "public"
+      ]
+    },
+    "approval": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "author": {
+      "type": "string",
+      "enum": [
+        "user",
+        "agent",
+        "process"
+      ]
+    },
+    "relations": {
+      "type": "object",
+      "required": [
+        "contradicts",
+        "supersedes",
+        "related"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "contradicts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "uniqueItems": true
+        },
+        "supersedes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "uniqueItems": true
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "reviewAfter": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "obsolescence": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "proposal": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "problem",
+        "evidence",
+        "change",
+        "benefit",
+        "risks",
+        "cost",
+        "validation",
+        "approvalRequired",
+        "level"
+      ],
+      "properties": {
+        "problem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "change": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "benefit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "risks": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "cost": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "validation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "approvalRequired": {
+          "type": "boolean"
+        },
+        "level": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      }
+    }
+  }
+}

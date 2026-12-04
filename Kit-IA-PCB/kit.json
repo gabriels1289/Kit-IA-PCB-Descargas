@@ -1,0 +1,23 @@
+{
+  "name": "Kit-IA-PCB",
+  "version": "1.8.0",
+  "schemaVersion": 1,
+  "language": "es-AR",
+  "python": "3.11",
+  "tools": {
+    "kicad": {"package": "mcp-server-kicad", "version": "0.20.1", "source": "https://github.com/ProductOfAmerica/mcp-server-kicad", "entry": "mcp-server-kicad"},
+    "crg": {"package": "code-review-graph", "version": "2.3.6", "source": "https://github.com/tirth8205/code-review-graph", "entry": "code-review-graph"},
+    "graphify": {"package": "graphifyy", "version": "0.8.47", "source": "https://github.com/Graphify-Labs/graphify", "entry": "graphify-mcp"}
+  },
+  "router": {
+    "freerouting": {"version": "2.5.0", "url": "https://github.com/freerouting/freerouting/releases/download/v2.5.0/freerouting-2.5.0.jar", "sha256": "f6f51bb02245e8e717f9359bd260cc9c5c0b1bc0acc8b7cb2cd5b8ffeb5de3c7", "javaMajor": 25},
+    "jre": {
+      "windows-x64": {"url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jre_x64_windows_hotspot_25.0.5_8.zip", "sha256": "da78d54a2fcdbba1e92d5e3f07dd30236f96297891c4a21a781c3f38f5c0beae"},
+      "linux-x64": {"url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jre_x64_linux_hotspot_25.0.5_8.tar.gz", "sha256": "6fac98f0c8202efc3135a9e9e42aa61963ec42d1c5cbb40caf231e7b14a24ef6"},
+      "mac-x64": {"url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jre_x64_mac_hotspot_25.0.5_8.tar.gz", "sha256": "806902c796c670969b7b27df73b8f0fe0924a61bd65083aa53064115e49cab2d"},
+      "mac-arm64": {"url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jre_aarch64_mac_hotspot_25.0.5_8.tar.gz", "sha256": "72ebd76b502c849e88dea39afae51baf5f82f2b5b1b6389c28ea707b20451bce"}
+    }
+  },
+  "context": {"roots": ["hardware", "firmware", "docs", "scripts"], "maxFileBytes": 2097152, "maxFiles": 3000, "networkExtraction": false},
+  "agents": {"maxChildren": 2, "maxDepth": 1, "oneWriter": true}
+}

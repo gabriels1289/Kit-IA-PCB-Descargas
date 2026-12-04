@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "note": "Corriente y tensión de cada red con su fuente (cálculo del esquemático o datasheet). ipc.py check compara con la placa.",
+  "copperOz": 1,
+  "tempRiseC": 10,
+  "maxVoltageV": null,
+  "testAccess": null,
+  "testAccessReason": null,
+  "testNets": [],
+  "defaultSignal": {"currentA": null, "source": null},
+  "nets": {}
+}

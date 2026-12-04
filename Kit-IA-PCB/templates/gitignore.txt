@@ -1,0 +1,25 @@
+.pcb-local/
+# UAMES: la memoria se versiona; contador local, locks, snapshots y borradores no.
+.uames/*
+!.uames/config.json
+!.uames/records/
+.uames/records/.kit-write-*
+.pcb-context/
+.code-review-graph/
+graphify-out/
+**/__pycache__/
+**/.venv/
+**/node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.kicad_prl
+*.lck
+*.bak
+*-backups/
+docs/private/
+releases/*-mail-*/
+docs/sources/licensed/
+{{KIT}}/.kit-cache/

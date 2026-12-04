@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "note": "Valores copiados del texto de IPC-2221 recibido por la persona; no de memoria. Cada revisión conserva sus números porque difieren. La 2221A recibida estaba truncada (sólo hasta §1.6.2): no se cargó. El borrador de la 2221B (2.º Working Draft, junio de 2007) es un borrador, no la norma publicada, y su propia tabla 6-1 dice «Need to look for sources to get updated values». La revisión la elige la persona según el contrato.",
+  "revisions": {
+    "1998": {
+      "document": "IPC-2221 (febrero de 1998)",
+      "spacingByVoltage": {
+        "table": "Tabla 6-1, p. 39",
+        "categories": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "A5",
+          "A6",
+          "A7"
+        ],
+        "rows": [
+          {
+            "upToV": 15,
+            "mm": [
+              0.05,
+              0.1,
+              0.1,
+              0.05,
+              0.13,
+              0.13,
+              0.13
+            ]
+          },
+          {
+            "upToV": 30,
+            "mm": [
+              0.05,
+              0.1,
+              0.1,
+              0.05,
+              0.13,
+              0.25,
+              0.13
+            ]
+          },
+          {
+            "upToV": 50,
+            "mm": [
+              0.1,
+              0.6,
+              0.6,
+              0.13,
+              0.13,
+              0.4,
+              0.13
+            ]
+          },
+          {
+            "upToV": 100,
+            "mm": [
+              0.1,
+              0.6,
+              1.5,
+              0.13,
+              0.13,
+              0.5,
+              0.13
+            ]
+          },
+          {
+            "upToV": 150,
+            "mm": [
+              0.2,
+              0.6,
+              3.2,
+              0.4,
+              0.4,
+              0.8,
+              0.4
+            ]
+          },
+          {
+            "upToV": 170,
+            "mm": [
+              0.2,
+              1.25,
+              3.2,
+              0.4,
+              0.4,
+              0.8,
+              0.4
+            ]
+          },
+          {
+            "upToV": 250,
+            "mm": [
+              0.2,
+              1.25,
+              6.4,
+              0.4,
+              0.4,
+              0.8,
+              0.4
+            ]
+          },
+          {
+            "upToV": 300,
+            "mm": [
+              0.2,
+              1.25,
+              12.5,
+              0.4,
+              0.4,
+              0.8,
+              0.8
+            ]
+          },
+          {
+            "upToV": 500,
+            "mm": [
+              0.25,
+              2.5,
+              12.5,
+              0.8,
+              0.8,
+              1.5,
+              0.8
+            ]
+          }
+        ],
+        "over500mmPerVolt": [
+          0.0025,
+          0.005,
+          0.025,
+          0.00305,
+          0.00305,
+          0.00305,
+          0.00305
+        ]
+      },
+      "annularRingMm": {
+        "table": "Tabla 9-2, p. 71",
+        "internalSupported": 0.03,
+        "externalSupported": 0.05,
+        "externalUnsupported": 0.15
+      },
+      "landAllowanceMm": {
+        "table": "Tabla 9-1, p. 70",
+        "A": 0.4,
+        "B": 0.25,
+        "C": 0.2,
+        "formula": "tamaño mínimo de land = a + 2b + c (§9.1.1): a agujero terminado máximo, b anillo mínimo, c holgura"
+      },
+      "minConductorWidthMm": {
+        "section": "§10.1.1, p. 73",
+        "value": 0.1
+      },
+      "holeToHoleMm": {
+        "section": "§9.2.4, p. 71 (laminado residual)",
+        "value": 0.5
+      },
+      "textMm": {
+        "section": "§4.6, p. 24",
+        "height": 1.5,
+        "stroke": 0.3
+      }
+    },
+    "2221B-borrador-2007": {
+      "document": "IPC-2221B 2.º Working Draft (junio de 2007) — borrador",
+      "spacingByVoltage": {
+        "table": "Tabla 6-1, p. 56 del borrador",
+        "categories": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "A5",
+          "A6",
+          "A7"
+        ],
+        "rows": [
+          {
+            "upToV": 15,
+            "mm": [
+              0.1,
+              0.64,
+              0.64,
+              0.13,
+              0.13,
+              0.13,
+              0.13
+            ]
+          },
+          {
+            "upToV": 30,
+            "mm": [
+              0.1,
+              0.64,
+              0.64,
+              0.13,
+              0.13,
+              0.25,
+              0.13
+            ]
+          },
+          {
+            "upToV": 50,
+            "mm": [
+              0.1,
+              0.64,
+              0.64,
+              0.13,
+              0.13,
+              0.4,
+              0.13
+            ]
+          },
+          {
+            "upToV": 100,
+            "mm": [
+              0.1,
+              0.64,
+              1.5,
+              0.13,
+              0.13,
+              0.5,
+              0.13
+            ]
+          },
+          {
+            "upToV": 150,
+            "mm": [
+              0.2,
+              0.64,
+              3.2,
+              0.4,
+              0.4,
+              0.8,
+              0.4
+            ]
+          },
+          {
+            "upToV": 170,
+            "mm": [
+              0.2,
+              1.25,
+              3.2,
+              0.4,
+              0.4,
+              0.8,
+              0.4
+            ]
+          },
+          {
+            "upToV": 250,
+            "mm": [
+              0.2,
+              1.25,
+              6.4,
+              0.4,
+              0.4,
+              0.8,
+              0.4
+            ]
+          },
+          {
+            "upToV": 300,
+            "mm": [
+              0.2,
+              1.25,
+              12.5,
+              0.4,
+              0.4,
+              0.8,
+              0.8
+            ]
+          },
+          {
+            "upToV": 500,
+            "mm": [
+              0.25,
+              2.5,
+              12.5,
+              0.8,
+              0.8,
+              1.5,
+              0.8
+            ]
+          }
+        ],
+        "over500mmPerVolt": [
+          0.0025,
+          0.005,
+          0.025,
+          0.00305,
+          0.00305,
+          0.00305,
+          0.00305
+        ]
+      },
+      "annularRingMm": {
+        "table": "Tabla 9-2, p. 104 del borrador",
+        "internalSupported": 0.025,
+        "externalSupported": 0.05,
+        "externalUnsupported": 0.15
+      },
+      "landAllowanceMm": {
+        "table": "Tabla 9-1, p. 103 del borrador",
+        "A": 0.4,
+        "B": 0.25,
+        "C": 0.2,
+        "formula": "tamaño mínimo de land = a + 2b + c (§9.1.1)"
+      },
+      "minConductorWidthMm": null,
+      "holeToHoleMm": {
+        "section": "§9.2.7, p. 107 del borrador (laminado residual)",
+        "value": 0.5
+      },
+      "textMm": {
+        "section": "§4.6, p. 32 del borrador",
+        "height": 1.5,
+        "stroke": 0.3
+      }
+    }
+  }
+}

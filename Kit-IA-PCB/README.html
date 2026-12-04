@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="readme-sha256" content="38218c8403e81bc7d90fc5529a1ff94dab7136e0f44ab83261970146c104d568"><title>Kit IA PCB · Guía de uso</title><style>
+:root{--paper:#fbfaf5;--ink:#21382e;--muted:#607268;--line:#dce3d9;--accent:#236a4b;--code:#142b22}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid #d9a443;outline-offset:4px}
+.shell{max-width:1320px;margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:72px;padding:48px 40px 90px}
+aside{position:sticky;top:34px;align-self:start}.brand{font-size:19px;font-weight:800;letter-spacing:.02em}
+.version{font-size:12px;background:#dcebdd;padding:4px 10px;border-radius:20px;display:inline-block;margin:12px 0 26px}
+nav{font-size:14px;max-height:calc(100vh - 260px);overflow-y:auto}nav ul{list-style:none;padding:0;margin:0}nav li{margin:10px 0}nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent)}.meta{font-size:12px;color:var(--muted);margin-top:32px}
+main{min-width:0;max-width:880px}main img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin:22px 0}.eyebrow{font-size:12px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(32px,4vw,52px);letter-spacing:-.045em;line-height:1.13;margin:12px 0 28px;max-width:800px}
+h2{font-size:28px;letter-spacing:-.025em;margin:58px 0 18px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:21px;margin-top:32px}p{margin:17px 0}main>p:first-of-type{font-size:21px;color:#52665a}
+li{margin:10px 0}li p{margin:8px 0}strong{font-weight:740}
+pre{position:relative;margin:26px 0;background:var(--code);color:#ecf3e7;padding:25px 24px;border-radius:12px;overflow:auto;line-height:1.6}
+code{font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}p code,li code{background:#e7ece3;padding:2px 5px;border-radius:4px}
+.table-scroll{overflow-x:auto;margin:25px 0;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#edf2e9;color:#3a5544;font-size:13px}tr:last-child td{border-bottom:0}td:first-child{font-weight:650}
+.copy{display:block;margin-left:auto;background:#345646;color:#f4f7ed;border:0;border-radius:5px;padding:5px 10px;cursor:pointer;font:12px system-ui}
+.notice{background:#edf4e9;border-left:3px solid var(--accent);padding:14px 18px;margin:28px 0;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:60px;padding-top:20px;color:var(--muted);font-size:13px}
+@media(max-width:900px){.shell{grid-template-columns:1fr;gap:18px;padding:26px 22px 50px}aside{position:static}nav{display:none}
+.version{margin:8px 0}.meta{display:none}main>p:first-of-type{font-size:19px}h2{font-size:25px;margin-top:42px}pre{padding:18px 16px}}
+@media print{body{background:white;color:black;font-size:11pt}.shell{display:block;padding:0}aside,.eyebrow,.copy{display:none}
+h1{font-size:28pt}h2{font-size:18pt;break-after:avoid}pre{white-space:pre-wrap;background:#f1f1f1;color:black}table{font-size:10pt}
+.table-scroll{overflow:visible}a{color:black}footer{font-size:9pt}}
+</style></head><body><div class="shell"><aside><div class="brand">Kit IA PCB</div><span class="version">Versión 1.8.0</span><nav aria-label="Contenido"><div class="toc">
+<ul>
+<li><a href="#tu-primera-vez-empeza-aca">Tu primera vez: empezá acá</a><ul>
+<li><a href="#1-elegi-donde-conversar">1. Elegí dónde conversar</a></li>
+<li><a href="#2-instala-vs-code-y-tu-extension">2. Instalá VS Code y tu extensión</a></li>
+<li><a href="#3-prepara-una-carpeta-para-tu-producto">3. Prepará una carpeta para tu producto</a></li>
+<li><a href="#4-prepara-las-herramientas-del-producto">4. Prepará las herramientas del producto</a></li>
+<li><a href="#5-escribi-tu-primer-mensaje">5. Escribí tu primer mensaje</a></li>
+<li><a href="#6-trabaja-en-pasos-pequenos-y-mira-los-resultados">6. Trabajá en pasos pequeños y mirá los resultados</a></li>
+<li><a href="#7-cerra-y-retoma-sin-empezar-de-nuevo">7. Cerrá y retomá sin empezar de nuevo</a></li>
+</ul>
+</li>
+<li><a href="#usar-una-aplicacion-de-escritorio-sin-vs-code">Usar una aplicación de escritorio sin VS Code</a></li>
+<li><a href="#usar-la-web-de-openai-o-claude">Usar la web de OpenAI o Claude</a></li>
+<li><a href="#recorrido-por-consola-openai-y-claude">Recorrido por consola: OpenAI y Claude</a><ul>
+<li><a href="#instalar-solo-el-editor-y-las-extensiones-con-aceptacion">Instalar sólo el editor y las extensiones, con aceptación</a></li>
+</ul>
+</li>
+<li><a href="#guardar-versiones-con-git">Guardar versiones con Git</a></li>
+<li><a href="#herramientas-utiles-de-la-charla">Herramientas útiles de la charla</a></li>
+<li><a href="#instalar-tu-agente">Instalar tu agente</a><ul>
+<li><a href="#usar-una-consola-sin-vs-code">Usar una consola (sin VS Code)</a></li>
+<li><a href="#usar-vs-code">Usar VS Code</a></li>
+</ul>
+</li>
+<li><a href="#despues-de-iniciar-empezar-o-retomar">Después de INICIAR: empezar o retomar</a></li>
+<li><a href="#si-algo-no-sale-como-esperabas">Si algo no sale como esperabas</a></li>
+<li><a href="#ejemplo">Ejemplo</a></li>
+<li><a href="#inicio-avanzado-y-otras-plataformas">Inicio avanzado y otras plataformas</a></li>
+<li><a href="#que-incluye">Qué incluye</a></li>
+<li><a href="#clientes-y-sus-diferencias">Clientes y sus diferencias</a></li>
+<li><a href="#preflight-de-cada-prompt">Preflight de cada prompt</a></li>
+<li><a href="#verificar-la-instalacion">Verificar la instalación</a></li>
+<li><a href="#tus-avances">Tus avances</a></li>
+<li><a href="#mantenimiento">Mantenimiento</a></li>
+</ul>
+</div>
+</nav><div class="meta">Guía completa · funciona sin conexión<br><a href="README.md">Abrir Markdown original</a></div></aside><main><div class="eyebrow">De la idea a la placa</div><h1 id="kit-ia-para-disenar-productos-con-kicad">Kit IA para diseñar productos con KiCad</h1>
+<p>Convertí una idea en un proyecto de electrónica acompañado por <strong>Codex de OpenAI o
+Claude Code de Anthropic</strong>. El kit les da instrucciones para preguntar, guardar los
+avances, trabajar con KiCad y revisar los archivos antes de preparar la fabricación.
+Podés empezar sin saber programar ni usar IA. Las decisiones técnicas se explican;
+podés responder <strong>«no sé»</strong>.</p>
+<p>Versión del kit: <strong>1.8.0</strong>.</p>
+<h2 id="tu-primera-vez-empeza-aca">Tu primera vez: empezá acá</h2>
+<p><strong>Objetivo de este recorrido:</strong> abrir el chat de tu producto, dejar el entorno
+comprobado y contar tu idea. El primer resultado es un plan y preguntas claras.
+El diseño y su revisión vienen después, por etapas.</p>
+<p>Necesitás una computadora, Internet para las descargas y una cuenta habilitada para
+la aplicación que elijas. El kit es gratuito; las cuentas, planes y límites los
+define cada proveedor. Consultalos en su guía oficial antes de contratar.
+La guía visual principal usa Windows. Para macOS/Linux, consultá
+<a href="#inicio-avanzado-y-otras-plataformas">otras plataformas</a>.</p>
+<h3 id="1-elegi-donde-conversar">1. Elegí dónde conversar</h3>
+<p>Si venís de usar el chat del teléfono o del navegador, <strong>empezá con VS Code y una
+extensión</strong>: vas a tener la conversación y los archivos juntos en una ventana.
+VS Code es el programa donde abrís la carpeta; la extensión agrega el asistente.
+Elegí <strong>una</strong> de estas dos IA para tu primera sesión:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Quiero usar</th>
+<th>Con botones: VS Code</th>
+<th>Con comandos: consola</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI</td>
+<td><strong>Codex</strong>, publicado por <strong>OpenAI</strong></td>
+<td><strong>Codex CLI</strong>: comando <code>codex</code></td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td><strong>Claude Code</strong>, publicado por <strong>Anthropic</strong></td>
+<td><strong>Claude Code</strong>: comando <code>claude</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Una <strong>consola</strong> o <strong>terminal</strong> es una ventana donde pegás comandos y presionás Enter.
+Un <strong>agente</strong> es la aplicación de IA que puede leer y cambiar los archivos del
+proyecto y ejecutar herramientas con los permisos que le das.</p>
+<p>¿Querés usar sólo la web? Leé <a href="#usar-la-web-de-openai-o-claude">el recorrido web</a>:
+necesita un entorno con archivos y herramientas; escribir un prompt en un chat común
+no conecta automáticamente la carpeta ni KiCad de tu PC.
+Si preferís una ventana de escritorio sin editor, seguí
+<a href="#usar-una-aplicacion-de-escritorio-sin-vs-code">el recorrido para apps de escritorio</a>.</p>
+<h3 id="2-instala-vs-code-y-tu-extension">2. Instalá VS Code y tu extensión</h3>
+<p><strong>Instalación asistida en Windows:</strong> si todavía no tenés VS Code, podés preparar
+primero la carpeta del paso 3 y ejecutar <strong>INICIAR.cmd</strong>. Te ofrecerá Codex, Claude
+Code, ambas extensiones o continuar sin editor. Detecta lo que falta, muestra la
+lista (incluido Git si falta) y <strong>sólo instala esa lista si contestás «s»</strong>. Enter la
+omite. Después abrí VS Code e iniciá sesión vos. Si preferís instalar manualmente:</p>
+<ol>
+<li>Descargá <a href="https://code.visualstudio.com/">Visual Studio Code</a> e instalalo.</li>
+<li>Abrilo. Presioná <strong>Ctrl+Shift+X</strong> para abrir <strong>Extensiones</strong>.</li>
+<li>Buscá e instalá <strong>Codex</strong> de OpenAI o <strong>Claude Code</strong> de Anthropic.
+   Comprobá el editor usando el enlace oficial de abajo.</li>
+<li>Abrí el icono del asistente e iniciá sesión con tu cuenta. Si tu cuenta no tiene
+   acceso, seguí la ayuda de ese proveedor; el kit no crea cuentas ni habilita planes.</li>
+</ol>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>IA</th>
+<th>Extensión oficial y ayuda para abrirla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI</td>
+<td><a href="https://developers.openai.com/codex/ide/">Instalar y abrir Codex</a>. Si falta el icono, abrí Ctrl+Shift+P y buscá <strong>Codex: Open Codex Sidebar</strong>.</td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td><a href="https://code.claude.com/docs/en/vs-code">Instalar y abrir Claude Code</a>. Abrí su icono; si no aparece, buscá <strong>Claude Code</strong> en Ctrl+Shift+P.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las capturas siguientes muestran las fichas reales de ambas extensiones en VS Code.
+Los colores, botones y textos pueden variar con la versión o el idioma.</p>
+<p><img alt="Ficha real de Codex de OpenAI en VS Code" src="docs/assets/primer-proyecto/02-codex-extension.png" /></p>
+<p><img alt="Ficha real de Claude Code de Anthropic en VS Code" src="docs/assets/primer-proyecto/03-claude-extension.png" /></p>
+<p>Si preferís consola, podés saltear VS Code y seguir
+<a href="#instalar-tu-agente">Instalar tu agente</a>. Después volvé al paso 3.</p>
+<h3 id="3-prepara-una-carpeta-para-tu-producto">3. Prepará una carpeta para tu producto</h3>
+<ol>
+<li>En el Explorador de Windows creá una carpeta llamada <strong>Mi-Destellador</strong>.</li>
+<li>Descargá el ZIP del kit desde la distribución que te compartieron y elegí
+   <strong>Extraer todo</strong>. Copiá la carpeta extraída <strong>Kit-IA-PCB</strong> dentro de <strong>Mi-Destellador</strong>.</li>
+<li>Abrí <strong>Mi-Destellador → Kit-IA-PCB</strong>. Tenés que ver <strong>INICIAR.cmd</strong> y <strong>README.html</strong>.
+   Si quedaron dos carpetas Kit-IA-PCB anidadas, conservá un solo nivel.</li>
+<li>En VS Code elegí <strong>Archivo → Abrir carpeta</strong> y seleccioná <strong>Mi-Destellador</strong>.</li>
+</ol>
+<pre><code class="language-text">Mi-Destellador/                 ← Abrí ESTA carpeta con tu IA
+└── Kit-IA-PCB/
+    ├── INICIAR.cmd             ← Doble clic para preparar
+    └── README.html             ← Esta guía, también sin Internet
+</code></pre>
+<p>La captura muestra una copia de demostración abierta en VS Code. La carpeta
+<strong>Mi-Destellador</strong> es el producto; <strong>Kit-IA-PCB</strong> contiene las herramientas reutilizables.
+Cada producto nuevo lleva su propia copia limpia del kit.</p>
+<p><img alt="Carpeta real de demostración Mi-Destellador abierta en VS Code" src="docs/assets/primer-proyecto/01-vscode-carpeta.png" /></p>
+<p>¿Ya tenés un circuito KiCad? Pedí <strong>«Quiero revisar un diseño existente; inspeccionalo
+y trabajá sobre una copia conservando los originales»</strong>. Seguí
+<a href="docs/existing-project.md">Proyecto KiCad ya iniciado</a> antes de modificarlo.</p>
+<h3 id="4-prepara-las-herramientas-del-producto">4. Prepará las herramientas del producto</h3>
+<p>Desde el Explorador, hacé doble clic en <strong>Kit-IA-PCB → INICIAR.cmd</strong>. La ventana
+primero ofrece el editor y Git opcionales; luego prepara la configuración local e instala las herramientas de diseño faltantes,
+incluido KiCad. Necesita Internet y puede tardar varios minutos. Revisá los avisos
+de Windows y las aplicaciones que instala. También crea historial Git local si
+falta y está disponible; si rechazaste instalar Git y no lo tenés, continúa sin
+historial. Eso no sube el producto a Internet.</p>
+<p><strong>Cómo reconocer el resultado:</strong> debe indicar <strong>«Proyecto preparado»</strong> y completar
+las comprobaciones de herramientas. Un error significa que falta resolver ese paso;
+copiá su texto para pedir ayuda. Una preparación con <code>SkipInstall</code> sólo crea archivos:
+no demuestra que las herramientas estén instaladas.</p>
+<p>Al final, el menú puede ofrecer <strong>Codex</strong> o <strong>Claude Code</strong> si sus comandos están
+instalados. Para seguir en VS Code, elegí <strong>0</strong> o Enter. <strong>Reiniciá VS Code</strong> y abrí
+otra vez <strong>Mi-Destellador</strong> para que el asistente lea la configuración nueva.
+Las extensiones no necesitan aparecer en ese menú.</p>
+<p>Si querés que tu agente local haga la preparación, abrí el chat desde
+<strong>Mi-Destellador</strong> y pegá:</p>
+<pre><code class="language-text">Instala y configura este kit siguiendo Kit-IA-PCB/agent-install-prompt.md.
+Usa la carpeta de este producto como raíz explícita. Primero muestra el diagnóstico
+y el plan; si ya hay configuración, haz dry-run. Verifica las herramientas y dime
+qué falta. Guíame con pasos simples: es mi primera vez usando un agente.
+</code></pre>
+<h3 id="5-escribi-tu-primer-mensaje">5. Escribí tu primer mensaje</h3>
+<p>En el <strong>panel de Codex o Claude Code</strong>, pegá lo siguiente. Si lo elegiste en el menú
+de INICIAR, el mensaje de inicio ya fue enviado: contale tu idea cuando te pregunte.
+El texto va en el chat del asistente, no en PowerShell ni en un archivo:</p>
+<pre><code class="language-text">Inicia el proyecto con el kit de esta carpeta. Es mi primera vez.
+Quiero una luz que parpadee, alimentada con 5 V de una fuente USB.
+No sé elegir componentes ni fabricante. Preguntame de a una decisión por vez,
+explicame las opciones y guardá lo que acordemos para continuar otro día.
+Antes de diseñar, comprobá qué herramientas podés usar realmente.
+</code></pre>
+<p><strong>Qué debería pasar:</strong> el agente comprueba el entorno, da la bienvenida y hace
+preguntas breves sobre tu idea. Podés contestar <strong>«no sé, recomendame una opción»</strong>.
+Si pide confiar en la carpeta, comprobá que sea la de tu producto. Si pide habilitar
+herramientas, pedile que explique el aviso si no lo entendés. Tener la extensión
+instalada o ver los archivos de configuración no demuestra que el asistente pueda
+usar KiCad: debe comprobarlo en esa sesión.</p>
+<h3 id="6-trabaja-en-pasos-pequenos-y-mira-los-resultados">6. Trabajá en pasos pequeños y mirá los resultados</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Vos podés escribir</th>
+<th>Qué deberías recibir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Antes de dibujar, resumí lo que acordamos y lo que falta decidir».</td>
+<td>Requisitos comprensibles y pendientes.</td>
+</tr>
+<tr>
+<td>«Mostrame el esquema y explicame cada bloque».</td>
+<td>Esquema visible y explicación, con sus comprobaciones.</td>
+</tr>
+<tr>
+<td>«¿Qué cambió y qué comprobaste? Mostrame las imágenes».</td>
+<td>Cambios, evidencia y límites; podés pedir correcciones.</td>
+</tr>
+<tr>
+<td>«¿Está actualizado el PCB con el esquema y la lista de piezas?»</td>
+<td>Comparación de esa revisión y diferencias pendientes.</td>
+</tr>
+<tr>
+<td>«Explicame este error sin términos técnicos y proponé cómo resolverlo».</td>
+<td>Causa comprobada o incertidumbre, y siguiente acción.</td>
+</tr>
+</tbody>
+</table></div>
+<p>El agente presenta cada etapa para que la revises: <strong>circuito → componentes →
+simulación si aporta valor → placa → paquete de fabricación</strong>. Si algo no se entiende,
+pedí que lo explique. Aprobar una etapa requiere tu respuesta; cambiar después el
+circuito puede requerir revisar de nuevo la placa y sus archivos.</p>
+<p><strong>Aprendizaje de proyectos reales:</strong> «sin errores» depende de las reglas que se
+comprobaron. Además del chequeo automático, hay que mirar la placa, verificar piezas
+y revisar el paquete de la misma versión. Un archivo candidato no demuestra que el
+circuito se haya fabricado o probado. El kit prepara una entrega local para revisar;
+las compras y los envíos se deciden aparte.</p>
+<h3 id="7-cerra-y-retoma-sin-empezar-de-nuevo">7. Cerrá y retomá sin empezar de nuevo</h3>
+<p>Antes de salir, escribí:</p>
+<pre><code class="language-text">Guardá el avance: qué hicimos, qué se comprobó, qué falta y cuál es el próximo paso.
+</code></pre>
+<p>Otro día, abrí <strong>la misma carpeta Mi-Destellador</strong>, entrá al panel de Codex o Claude
+Code y escribí <strong>«Retomá el proyecto desde el último avance guardado»</strong>. No hace falta
+reinstalar. Podés cambiar de IA usando esa misma carpeta: los avances escritos en los
+archivos permiten continuar, aunque la otra IA no vea el historial privado del chat.
+Usá una sola sesión que cambie archivos a la vez.</p>
+<h2 id="usar-una-aplicacion-de-escritorio-sin-vs-code">Usar una aplicación de escritorio sin VS Code</h2>
+<p><strong>VS Code es opcional.</strong> También podés usar la consola o una aplicación de
+escritorio con acceso a la carpeta y ejecución de herramientas.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Aplicación</th>
+<th>Pasos para usar este kit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI: aplicación de escritorio con Codex</td>
+<td>Instalá desde la <a href="https://developers.openai.com/codex/app/">guía oficial de la app</a>, iniciá sesión, abrí la carpeta <strong>Mi-Destellador</strong> y elegí Codex para el trabajo sobre archivos. Según la versión, la app puede aparecer como ChatGPT y ofrecer Chat/Work/Codex.</td>
+</tr>
+<tr>
+<td>Anthropic: Claude Desktop, pestaña Code</td>
+<td>Instalá desde la <a href="https://code.claude.com/docs/en/desktop">guía oficial de escritorio</a>, iniciá sesión, abrí <strong>Code</strong>, elegí el entorno <strong>local</strong> y seleccioná <strong>Mi-Destellador</strong> como carpeta.</td>
+</tr>
+</tbody>
+</table></div>
+<p>En ambos casos, ejecutá INICIAR desde el Explorador, elegí continuar por tu cuenta
+y abrí una sesión nueva sobre esa carpeta. Pegá el mensaje del paso 5. Pedí al agente
+que confirme la raíz, lea las instrucciones y pruebe sus herramientas. Si la app usa
+otra copia del proyecto, por ejemplo una carpeta de trabajo Git, regenerá allí la
+configuración con esa raíz explícita: las rutas de tu instalación anterior pueden
+no servir. Si Code usa WSL, las herramientas de Windows no quedan instaladas en Linux.</p>
+<p>Estos pasos se basan en la documentación oficial consultada el <strong>2026-12-04</strong>.
+La instalación y las conexiones del kit dentro de esas apps de escritorio quedan
+pendientes de validar en cada cuenta/versión. Si tu interfaz no puede abrir una
+carpeta ni ejecutar herramientas, seguí el recorrido CLI o extensión.</p>
+<h2 id="usar-la-web-de-openai-o-claude">Usar la web de OpenAI o Claude</h2>
+<p><strong>Sí es posible trabajar con agentes web si disponen de un entorno de ejecución.</strong>
+Para tu primera PCB recomendamos el recorrido local anterior, donde están KiCad,
+los archivos y las herramientas del kit.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Interfaz</th>
+<th>Cómo empezar</th>
+<th>Qué comprobar antes de diseñar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex de OpenAI en la web</td>
+<td>Seleccioná un proyecto/entorno con una copia de tu producto y del kit. Seguí la <a href="https://developers.openai.com/codex/cloud/environments/">guía oficial de entornos</a>.</td>
+<td>El entorno remoto necesita KiCad CLI, Python, uv y las herramientas locales. La configuración de tu PC no configura ese entorno.</td>
+</tr>
+<tr>
+<td>Claude Code de Anthropic en la web</td>
+<td>Abrí Claude Code en la web y elegí un entorno con los archivos del producto según su <a href="https://code.claude.com/docs/en/claude-code-on-the-web">guía oficial</a>.</td>
+<td>Comprobá si la sesión usa un entorno remoto o una carpeta local conectada. La documentación describe opciones que dependen de cuenta y configuración.</td>
+</tr>
+<tr>
+<td>Chat habitual de ChatGPT o Claude, sin herramientas sobre tu carpeta</td>
+<td>Usalo para entender conceptos o preparar una descripción de tu idea.</td>
+<td>Adjuntar un ZIP o escribir una ruta no instala ni configura el kit en tu computadora.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para cualquiera de los dos agentes web, empezá con este mensaje:</p>
+<pre><code class="language-text">Quiero usar Kit-IA-PCB. Antes de cambiar archivos, decime en qué entorno estás,
+qué carpeta del producto podés leer y escribir y si tenés Python 3.11+, uv y
+kicad-cli. Leé las instrucciones del kit. Mostrame el diagnóstico y el plan de
+instalación. Si falta acceso a archivos o herramientas, explicame cómo continuar
+en local con Codex o Claude Code, sin afirmar que ya está instalado.
+</code></pre>
+<p>Si el proveedor requiere un repositorio o transferir archivos al servicio, elegí qué
+compartir antes de conectarlo. <strong>Este kit no tiene validado un recorrido completo de
+diseño PCB en esas sesiones web.</strong> Las instrucciones web se contrastaron con fuentes
+oficiales el 2026-12-04; no son una prueba de conexión desde una cuenta.</p>
+<h2 id="recorrido-por-consola-openai-y-claude">Recorrido por consola: OpenAI y Claude</h2>
+<p>Si te gusta pegar comandos, seguí <a href="#instalar-tu-agente">Instalar tu agente</a> para
+instalar <strong>Codex CLI</strong> o <strong>Claude Code</strong>. Abrí PowerShell desde el menú Inicio.
+Después de instalar, ejecutá <code>codex --version</code> o <code>claude --version</code> y abrí el comando
+correspondiente una vez para iniciar sesión.</p>
+<p>Prepará la carpeta del paso 3 y ejecutá INICIAR del paso 4. Para abrir la consola
+en el lugar correcto, entrá a <strong>Mi-Destellador</strong> en el Explorador, escribí
+<strong>powershell</strong> en su barra de direcciones y presioná Enter. Ejecutá uno:</p>
+<pre><code class="language-powershell">codex
+</code></pre>
+<pre><code class="language-powershell">claude
+</code></pre>
+<p>En la conversación que se abre pegá el mensaje del paso 5. Para volver, repetí el
+comando desde esa carpeta y pedí <strong>«Retomá el proyecto»</strong>.</p>
+<h3 id="instalar-solo-el-editor-y-las-extensiones-con-aceptacion">Instalar sólo el editor y las extensiones, con aceptación</h3>
+<p>Este paso opcional sirve aunque ya hayas preparado el producto. Desde PowerShell
+en <strong>Mi-Destellador</strong>, mirá primero qué falta (no instala):</p>
+<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\Kit-IA-PCB\scripts\setup-workspace.ps1 -Editor both -IncludeGit -DryRun
+</code></pre>
+<p>Si aceptás <strong>esa lista</strong>, ejecutá:</p>
+<pre><code class="language-powershell">powershell -NoProfile -ExecutionPolicy Bypass -File .\Kit-IA-PCB\scripts\setup-workspace.ps1 -Editor both -IncludeGit -AcceptInstall
+</code></pre>
+<p>Reemplazá <code>both</code> por <code>codex</code> o <code>claude</code> si querés sólo una extensión; <code>none</code>
+omite VS Code. Git es opcional con <code>-IncludeGit</code>. Sin <code>-AcceptInstall</code>, este comando
+no instala. No cambia cuentas, identidad Git, claves ni permisos de tu IA. Si falta
+winget, seguí los instaladores oficiales de <a href="https://code.visualstudio.com/">VS Code</a>
+y <a href="https://git-scm.com/install/windows">Git</a>. La instalación de extensiones usa la
+<a href="https://code.visualstudio.com/docs/configure/command-line">CLI oficial de VS Code</a>.</p>
+<p>La captura siguiente es una ejecución real de <strong>preparación de archivos sin instalar
+dependencias</strong>, desde la terminal integrada de VS Code (PowerShell). Sirve para
+reconocer dónde van los comandos y la raíz del producto; <strong>no representa una
+instalación completa ni una conexión a Codex/Claude</strong>.
+Muestra cero archivos nuevos porque se repitió sobre una copia ya preparada.</p>
+<p><img alt="Ejecución real de preparación local desde PowerShell en VS Code" src="docs/assets/primer-proyecto/04-terminal-preparacion.png" /></p>
+<p>Sin agente también podés diagnosticar e instalar desde la raíz del producto:</p>
+<pre><code class="language-text">python Kit-IA-PCB/scripts/install.py check --root .
+python Kit-IA-PCB/scripts/install.py plan --root . --providers codex,claude
+python Kit-IA-PCB/scripts/install.py apply --root . --providers codex,claude
+python Kit-IA-PCB/scripts/install.py verify --root . --providers codex,claude
+</code></pre>
+<p><code>check</code> y <code>plan</code> no escriben. <code>apply</code> necesita uv y prepara los entornos locales.
+Podés usar sólo <code>codex</code> o sólo <code>claude</code> en <code>--providers</code>. <code>repair</code> permite reintentar
+una preparación incompleta conservando configuraciones personales. Si falta uv o
+KiCad, seguí el instalador de Windows o las fuentes oficiales indicadas por el
+diagnóstico. La conexión en cada IA se verifica al abrirla.</p>
+<p>La instalación prepara además Java y Freerouting en <code>.pcb-local/tools/router</code>
+(aproximadamente 120 MB, con versiones y hashes fijados). Si esa descarga falla,
+el ruteo queda manual hasta reintentar con <code>repair</code>.</p>
+<p><strong>Para usar en una charla:</strong> abrí esta misma <a href="README.html">guía en HTML</a>, que incluye
+las capturas y funciona sin conexión junto a su carpeta <code>docs/assets</code>. Podés imprimirla
+como PDF desde el navegador. La <a href="docs/assets/primer-proyecto/README.md">procedencia de las capturas</a>
+explica qué se ejecutó y qué quedó sin validar.</p>
+<h2 id="guardar-versiones-con-git">Guardar versiones con Git</h2>
+<p><strong>Git</strong> guarda puntos de recuperación en tu computadora. <strong>GitHub</strong> es un servicio
+opcional para compartir o respaldar un repositorio en Internet. Un chat guardado y
+el diario del kit sirven para continuar; un commit de Git conserva una versión de
+los archivos. Ninguno sustituye un respaldo del equipo.</p>
+<p>INICIAR ofrece instalar Git si falta y puede crear el historial local. Para mirar
+los cambios desde PowerShell en la carpeta del producto:</p>
+<pre><code class="language-powershell">git status
+git diff --stat
+</code></pre>
+<p>También podés pedirle a Codex o Claude:</p>
+<pre><code class="language-text">Mostrame los archivos cambiados y las comprobaciones de esta revisión.
+Antes de guardar una versión, revisá que no incluya claves, cachés ni datos privados.
+</code></pre>
+<p>Cuando quieras guardarla, pedilo explícitamente: <strong>«Creá un commit de esta revisión
+con mi identidad Git»</strong>. Si falta tu nombre o correo de Git, el agente te lo pregunta;
+no inventa identidad ni cambia tu configuración global. Conserva la autoría humana,
+sin firmas ni coautorías de IA. Si querés marcar un envío, pedí un <strong>tag</strong> (una etiqueta
+de versión) para el commit y paquete exactos que revisaste.</p>
+<p>Para respaldar en GitHub, elegí primero el repositorio y quién puede verlo; pedí la
+publicación por separado. El iniciador no crea repositorios remotos ni sube archivos.
+Nunca compartas contraseñas o claves en el prompt.</p>
+<h2 id="herramientas-utiles-de-la-charla">Herramientas útiles de la charla</h2>
+<p>Además de KiCad y Freerouting, podés sumar herramientas <strong>cuando el proyecto las
+necesite</strong>: ngspice para simular circuitos, OpenSCAD para gabinetes, PrusaSlicer para
+preparar su impresión y Playwright para inspeccionar páginas en un navegador real.
+Git/GitHub ayudan a conservar y revisar versiones. Consultá el
+<a href="docs/herramientas-opcionales.md">catálogo con usos, instalación y límites</a>.
+Las herramientas opcionales no son requisitos para contar tu primera idea.</p>
+<h2 id="instalar-tu-agente">Instalar tu agente</h2>
+<p>Un agente es la aplicación de IA que conversa con vos y trabaja sobre los archivos.
+Una <strong>CLI</strong> funciona en una consola; una <strong>extensión</strong> agrega un panel a VS Code.
+Podés tener varios instalados: elegís uno para cada sesión. No necesitás instalar todos.
+El kit prepara sus instrucciones; cada proveedor define las cuentas, planes y límites.</p>
+<h3 id="usar-una-consola-sin-vs-code">Usar una consola (sin VS Code)</h3>
+<p>En Windows, abrí <strong>PowerShell</strong> desde el menú Inicio. Para las instalaciones con npm,
+instalá antes <a href="https://nodejs.org/en/download">Node.js LTS desde su sitio oficial</a>,
+cerrá y abrí PowerShell y comprobá <code>node --version</code> y <code>npm.cmd --version</code>.
+<code>npm</code> es el instalador que viene con Node.js; en Windows usamos <code>npm.cmd</code> para evitar
+que una política de PowerShell bloquee su archivo <code>.ps1</code>.</p>
+<p>Ejecutá sólo el comando del agente que elijas:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Agente</th>
+<th>Instalación en PowerShell (Windows)</th>
+<th>Comprobar instalación</th>
+<th>Guía oficial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex</td>
+<td><code>npm.cmd install -g @openai/codex</code></td>
+<td><code>codex --version</code></td>
+<td><a href="https://developers.openai.com/codex/cli/">Instalación y primer uso</a></td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td><code>winget install --id Anthropic.ClaudeCode --exact</code></td>
+<td><code>claude --version</code></td>
+<td><a href="https://code.claude.com/docs/en/quickstart">Instalación y cuenta</a></td>
+</tr>
+<tr>
+<td>Gemini CLI</td>
+<td><code>npm.cmd install -g @google/gemini-cli</code></td>
+<td><code>gemini.cmd --version</code></td>
+<td><a href="https://geminicli.com/docs/get-started/installation/">Instalación y requisitos</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Cerrá y abrí la consola después de instalar para que encuentre los comandos nuevos.
+Si falta winget, seguí las alternativas de la guía oficial de Claude. Para macOS/Linux,
+consultá esas mismas guías (npm se usa sin <code>.cmd</code>). Gemini requiere Node.js 20 o posterior.</p>
+<p>La primera vez que abras el agente, seguí el inicio de sesión que muestre. Codex ofrece
+inicio con ChatGPT; Claude pide una cuenta habilitada para Claude Code; Gemini ofrece
+<a href="https://geminicli.com/docs/get-started/authentication/">inicio con Google y otras opciones</a>.
+No escribas contraseñas ni claves en el prompt ni en los archivos del producto.</p>
+<p>Para iniciar sesión antes de configurar el producto, ejecutá <code>codex</code>, <code>claude</code> o
+<code>gemini.cmd</code> en PowerShell, según tu elección. Cerrá la sesión después del acceso.
+Volvé al <a href="#3-prepara-una-carpeta-para-tu-producto">paso 3: preparar la carpeta</a>.</p>
+<h3 id="usar-vs-code">Usar VS Code</h3>
+<ol>
+<li>Instalá <a href="https://code.visualstudio.com/">VS Code</a>.</li>
+<li>Abrí <strong>Extensiones</strong> con Ctrl+Shift+X. Instalá la del proveedor elegido desde su
+   guía oficial: <a href="https://developers.openai.com/codex/ide/">Codex de OpenAI</a>,
+   <a href="https://code.claude.com/docs/en/vs-code">Claude Code de Anthropic</a> o
+   <a href="https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/install-copilot-extension">GitHub Copilot de GitHub</a>.
+   Verificá el editor de la extensión para evitar homónimos.</li>
+<li>Abrí el panel de la extensión elegida e iniciá sesión.
+   En Copilot usá el modo <strong>Agente</strong> para que pueda trabajar con archivos y herramientas.</li>
+<li>Volvé al <a href="#3-prepara-una-carpeta-para-tu-producto">paso 3: preparar la carpeta</a>.
+   Después de INICIAR, abrí la carpeta del producto en VS Code; reinicialo si ya estaba abierto.</li>
+</ol>
+<p>Una extensión instalada no implica que su CLI esté instalada. Si querés Gemini CLI,
+usá la consola o la terminal integrada de VS Code siguiendo la sección anterior.
+Si tenés varias extensiones, enviá el mensaje en el panel de la que querés usar.</p>
+<h2 id="despues-de-iniciar-empezar-o-retomar">Después de INICIAR: empezar o retomar</h2>
+<p>Si elegiste un agente en el menú, ya recibió el mensaje de inicio/reanudación.
+Respondé sus preguntas; podés empezar con «Quiero un destellador con un 555».</p>
+<p>Si elegiste continuar manualmente, no apareció ninguna CLI o querés volver otro día:</p>
+<ol>
+<li>Abrí la carpeta del producto en el Explorador. Escribí <code>powershell</code> en su barra de
+   direcciones y presioná Enter; la consola se abre allí.</li>
+<li>Ejecutá <strong>un solo comando</strong>, según el agente que querés usar:</li>
+</ol>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Agente</th>
+<th>Comando en PowerShell desde el producto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex</td>
+<td><code>codex</code></td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td><code>claude</code></td>
+</tr>
+<tr>
+<td>Gemini CLI</td>
+<td><code>gemini.cmd</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>En macOS/Linux usá <code>gemini</code> en lugar de <code>gemini.cmd</code>; los otros nombres son iguales.
+3. En la conversación del agente escribí <strong>«Inicia el proyecto»</strong> si es nuevo o
+   <strong>«Retomá el proyecto»</strong> si ya trabajaste en él. Completá los pasos de confianza en la
+   carpeta y las herramientas que solicite.
+4. Describí tu idea y respondé las preguntas de la entrevista. No necesitás conocer KiCad
+   ni términos de IA para empezar.</p>
+<p>Podés cambiar de agente después: cerrá la sesión, abrí el otro desde la misma carpeta
+y pedile que retome. Los avances documentados pertenecen al producto; el historial privado
+del chat puede pertenecer sólo al agente anterior. Trabajá con una sesión que escriba a la vez.
+No hace falta repetir INICIAR para cambiar entre clientes ya configurados. Si usaste
+<code>-Providers</code> para limitar clientes, repetilo con <code>-Providers all</code> (primero dry-run si hay
+configuración existente).</p>
+<h2 id="si-algo-no-sale-como-esperabas">Si algo no sale como esperabas</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Lo que ves</th>
+<th>Qué hacer ahora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Todavía no instalé una aplicación de IA</td>
+<td>Seguí <a href="#instalar-tu-agente">Instalar tu agente</a>, iniciá sesión y volvé a INICIAR.</td>
+</tr>
+<tr>
+<td>El menú no muestra ninguna aplicación</td>
+<td>Si usás VS Code, abrí el panel de tu extensión. Si usás consola, cerrá la ventana de INICIAR y volvé a abrirla después de instalar la aplicación.</td>
+</tr>
+<tr>
+<td>La aplicación está instalada pero no aparece</td>
+<td>Abrí una consola nueva y comprobá el comando de tu aplicación en la tabla de instalación. Las extensiones de VS Code no aparecen en el menú.</td>
+</tr>
+<tr>
+<td>La instalación terminó con un error</td>
+<td>Conservá el mensaje. Consultá <a href="docs/troubleshooting.md#problemas-al-empezar">la ayuda de instalación</a>; si pedís ayuda, compartí el error sin contraseñas ni claves.</td>
+</tr>
+<tr>
+<td>Me pide iniciar sesión o confiar en la carpeta</td>
+<td>Seguí el aviso de tu aplicación para la carpeta de tu producto. Si no entendés el aviso, copiá su texto y pedí que te lo expliquen antes de aceptarlo.</td>
+</tr>
+<tr>
+<td>Quiero continuar otro día</td>
+<td>Abrí la misma carpeta con tu aplicación y escribí «Retomá el proyecto». No hace falta repetir la instalación.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ejemplo">Ejemplo</h2>
+<pre><code>Diseña un destellador con un monoestable 555.
+</code></pre>
+<p>El agente aclara primero si querés un destello al pulsar o parpadeo continuo. Después
+resuelve con vos alimentación, tiempos, salida, tamaño, soldadura y fabricante, con
+preguntas simples y opciones recomendadas. Guarda respuestas y propuestas por separado.
+Desde el inicio pregunta si ya sabés quién va a fabricar la placa, para trabajar con las
+medidas y posibilidades reales de esa empresa. Al terminar el diseño deja documentado quiénes
+más podrían fabricarla, y cuáles además la entregan armada.
+No hace falta conocer nombres de normas, herramientas ni reglas internas.</p>
+<h2 id="inicio-avanzado-y-otras-plataformas">Inicio avanzado y otras plataformas</h2>
+<p>Desde PowerShell en la carpeta del producto, también funciona un solo comando:</p>
+<pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\Kit-IA-PCB\iniciar.ps1 -InstallSystem -Git
+</code></pre>
+<p>El iniciador prepara herramientas de diseño y puede abrir una CLI ya instalada.
+Instalá primero tu agente siguiendo «Instalar tu agente». La opción <code>-OfferEditor</code>
+ofrece VS Code y extensiones con aceptación; las CLI se instalan aparte. No crea
+cuentas ni contrata suscripciones. Detectar un comando no verifica tu cuenta ni
+la conexión MCP; eso se comprueba en la sesión de la aplicación.
+Si tu diseño KiCad ya estaba empezado (de KiCad 7 en adelante, sin convertirlo), seguí
+<a href="docs/existing-project.md">Proyecto KiCad ya iniciado</a>: <code>adopt.py inspect</code> lo audita sin
+escribir y <code>adopt.py copy</code> lo copia a <code>hardware/</code> sin tocar los originales.
+Con -DryRun ves qué archivos prepararía sin instalar/escribir. En proyectos existentes
+usalo primero: preserva reglas/servidores ajenos y se detiene ante conflictos.
+-SkipInstall crea sólo instrucciones y estructura. -Providers codex,claude configura
+esos clientes; por defecto <strong>-Providers all</strong> prepara los adaptadores disponibles.
+El menú sólo ofrece CLI instaladas y configuradas para este producto. Se busca en
+<strong>PATH</strong> (las carpetas donde la consola encuentra comandos), no en las extensiones de VS Code.
+Si una CLI instalada no aparece, abrí una consola nueva y probá su comando <code>--version</code>.
+Con <strong>-NoAgent</strong> preparás el kit sin abrir el menú; usalo también desde un agente o script.
+Dry-run, SkipInstall, CI y entrada redirigida omiten la selección automáticamente.
+Copilot incluye VS Code y CLI; el alias -Providers github también selecciona Copilot.
+En macOS/Linux con uv y KiCad instalados: sh Kit-IA-PCB/iniciar.sh --git desde el producto;
+después abrí manualmente la CLI elegida según «Después de INICIAR» (el menú es para Windows).</p>
+<p>Si preferís que el agente ejecute todo, usá esta primera frase:</p>
+<pre><code>Inicia este proyecto usando la carpeta Kit-IA-PCB. Instala lo necesario, verifica
+la configuración y después preguntame qué producto quiero hacer.
+</code></pre>
+<p>Copiar una carpeta interna no obliga a todos los agentes a descubrir sus reglas desde
+la raíz. Ese primer mensaje o el iniciador establece los archivos de entrada; las
+siguientes sesiones ya pueden empezar con «retomá el proyecto».</p>
+<p>Para distribuir una copia limpia, ejecutar python scripts/export_kit.py en el kit:
+crea dist/Kit-IA-PCB-1.8.0.zip sin cachés, entornos ni .git anidado. Descomprimir ese ZIP
+dentro de la carpeta del producto también sirve para el paso 3. La guía IPC ya está
+resumida en rules; el PDF educativo original no se incluye salvo --include-sources.</p>
+<h2 id="que-incluye">Qué incluye</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instalación local</td>
+<td>MCP KiCad, CRG y Graphify separados, dependencias con hashes</td>
+</tr>
+<tr>
+<td>Clientes</td>
+<td>Codex, Claude, Gemini, Copilot, Cursor, OpenCode y adaptación Cascade</td>
+</tr>
+<tr>
+<td>Diseño</td>
+<td>Requisitos, datasheets/cálculos, esquema, PCB, ruteo y revisión, por etapas que validás vos</td>
+</tr>
+<tr>
+<td>Componentes</td>
+<td>Lista con huellas, número LCSC, ciclo de vida (obsolescencia) y reemplazos sugeridos</td>
+</tr>
+<tr>
+<td>IPC</td>
+<td>Clase 1/2/3 registrada contigo, ancho de pista por corriente (IPC-2221), límites con fuente contra las reglas de KiCad y la placa, y matriz de cumplimiento (<code>ipc.py check</code>). La placa no se aprueba con filas pendientes</td>
+</tr>
+<tr>
+<td>Contexto</td>
+<td>Grafos locales con hashes y conexiones exportadas desde KiCad</td>
+</tr>
+<tr>
+<td>Continuidad</td>
+<td>Plan, roadmap, decisiones, cierres e historial por producto</td>
+</tr>
+<tr>
+<td>Fabricación</td>
+<td>Proveedor, caja, ERC/DRC/paridad y candidato ZIP/manifiesto</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>Fuentes portables, exclusiones de cachés/secretos y CI del kit</td>
+</tr>
+</tbody>
+</table></div>
+<p>La base IPC parte del PDF aportado (una guía de trabajo, sin tablas) y fuentes oficiales; los valores de tablas de la norma sólo se usan con el texto autorizado como fuente. Pasar ERC/DRC no equivale a certificar
+todas las normas ni a probar físicamente el producto. Los MCP KiCad son comunitarios;
+el agente comprueba sus capacidades y el ruteo disponible antes de usarlos.</p>
+<h2 id="clientes-y-sus-diferencias">Clientes y sus diferencias</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Cliente</th>
+<th>Qué configura el iniciador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex</td>
+<td>MCP, skills, roles y hooks de prompt y subagente</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>MCP, skills, roles y hooks de prompt y subagente</td>
+</tr>
+<tr>
+<td>Gemini CLI</td>
+<td>MCP, skills, roles y BeforeAgent</td>
+</tr>
+<tr>
+<td>GitHub Copilot en VS Code</td>
+<td>MCP del workspace, skills, agentes, instrucciones y hooks compartidos</td>
+</tr>
+<tr>
+<td>GitHub Copilot CLI</td>
+<td>MCP del proyecto, skills, agentes y hooks compatibles con GitHub</td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td>MCP, reglas permanentes, skills, agentes y beforeSubmitPrompt/subagentStart</td>
+</tr>
+<tr>
+<td>OpenCode</td>
+<td>MCP local, skills, subagentes y plugin para la API compatible</td>
+</tr>
+<tr>
+<td>Windsurf/Cascade</td>
+<td>Reglas, skills y hook de prompt; MCP preparado para importar a nivel de usuario</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para Cascade, fusionar los servidores de .pcb-kit/adapters/windsurf-mcp.json desde su
+panel MCP con los propios. Utiliza configuración de usuario; copiar un mcp_config.json
+al proyecto no lo conecta automáticamente. El perfil limita herramientas para Cascade.
+Devin Local utiliza otra configuración: consultar <a href="docs/clients.md">compatibilidad</a>.
+Se genera .pcb-kit/adapters/portable-mcp.json para otros clientes MCP, como Cline o
+Roo Code, que pueden seguir las instrucciones comunes de AGENTS.md.</p>
+<p>GitHub.com es un servicio; su agente de programación pertenece a GitHub Copilot.
+El kit incluye sus instrucciones/agentes, pero un trabajo en la nube necesita preparar
+su entorno y MCP: no accede a los ejecutables KiCad de tu PC. La entrevista de un
+producto nuevo se resuelve en una sesión interactiva antes de enviarlo a ese agente.</p>
+<h2 id="preflight-de-cada-prompt">Preflight de cada prompt</h2>
+<p><strong>Antes de analizar cada pedido se comprueban y refrescan CRG y Graphify</strong>, igual que
+en los kits de ejemplo. El hook espera a que termine; no lanza un refresco en segundo
+plano mientras el agente ya está trabajando.</p>
+<p>Reutiliza índices vigentes y reconstruye los que cambiaron, según fuentes, configuración,
+versiones y Git. Los prompts no se guardan en los grafos. Cada subagente verifica el mismo
+preflight antes de empezar. El resultado queda en .pcb-local/preflight.json.
+CRG se publica mediante una transacción SQLite compatible con lectores abiertos;
+Graphify recarga el JSON actualizado.</p>
+<p>Si falla o la aplicación no ejecuta hooks, las instrucciones obligan al agente a ejecutar
+el comando y revisar el resultado primero. Si no puede actualizar, usa fuentes directas,
+sin consultar grafos viejos. La activación y confianza de hooks pertenece al cliente.</p>
+<pre><code>python Kit-IA-PCB/scripts/preflight.py --root .
+</code></pre>
+<h2 id="verificar-la-instalacion">Verificar la instalación</h2>
+<p>Desde la raíz del producto:</p>
+<pre><code>python Kit-IA-PCB/scripts/bootstrap.py doctor
+python Kit-IA-PCB/scripts/preflight.py --root .
+.pcb-local/venvs/kicad/Scripts/python.exe Kit-IA-PCB/scripts/smoke.py
+</code></pre>
+<p>doctor distingue instalación y conexión. smoke comprueba el protocolo y discovery de
+los servidores sin editar un diseño; el panel MCP de cada cliente confirma su sesión real.
+En Codex abrí <strong>/hooks</strong> para revisar/confiar los hooks nuevos: esa confirmación pertenece
+al cliente. Claude puede pedir aprobación de MCP de proyecto; Gemini puede pedir confianza
+en la carpeta. Reiniciá después de instalar/mover/configurar.
+Si la interfaz no admite hooks/skills nativos, las entradas conservan las instrucciones.
+Verificá también el panel de la aplicación elegida: los archivos preparados no demuestran
+que una cuenta, modelo o sesión ya esté conectado.</p>
+<p>El agente avanza por etapas y espera tu visto bueno en cada una: esquemático, lista de
+componentes, simulación (si es posible), placa, y por último caja, archivos de fabricación,
+documentación y una presentación HTML. El estado se ve con:</p>
+<pre><code>python Kit-IA-PCB/scripts/stages.py status
+</code></pre>
+<p>El agente registra tu aprobación con <code>stages.py approve</code> sólo después de que se la des.
+KiCad es la herramienta de diseño; el catálogo LCSC se usa desde el campo LCSC de cada pieza.</p>
+<p>Para un diseño creado después de la entrevista:</p>
+<pre><code>python Kit-IA-PCB/scripts/pcb.py check --schematic hardware/placa/placa.kicad_sch --board hardware/placa/placa.kicad_pcb
+python Kit-IA-PCB/scripts/pcb.py net-graph --schematic hardware/placa/placa.kicad_sch
+python Kit-IA-PCB/scripts/pcb.py query --component U1
+</code></pre>
+<p>Para preparar fabricación: completar el fabricante elegido en
+docs/manufacturing/supplier.json y pedir al agente que prepare/revise el paquete.
+Las alternativas de fabricación y montaje quedan en docs/manufacturing/ALTERNATIVES.md.</p>
+<p>Con el candidato revisado, el agente prepara el correo para la empresa elegida:</p>
+<pre><code>python Kit-IA-PCB/scripts/pcb.py mail-draft --candidate releases/&lt;candidato&gt;
+python Kit-IA-PCB/scripts/pcb.py mail-check --mail releases/&lt;candidato&gt;-mail-&lt;fecha&gt;
+</code></pre>
+<p>Genera un ZIP sólo con lo que la empresa necesita y el cuerpo del correo en español, en
+inglés y en el idioma de la empresa (esa traducción la hace el agente y conviene revisarla).
+Es un pedido de cotización: no envía nada, vos lo mandás desde tu correo.
+Cuando la empresa responde y aceptás su cotización, el mismo comando con --purpose order
+redacta la orden de compra para esos mismos archivos; antes te pide confirmar empresa,
+cantidad y total. Los borradores no se suben a Git porque llevan tu nombre y dirección.
+release deja estado de candidato, exige ERC/DRC/paridad sin violaciones y exporta archivos;
+la BOM, posiciones, documentos y revisión visual aún se adaptan/verifican antes del pedido.</p>
+<h2 id="tus-avances">Tus avances</h2>
+<p>Todo vive en la carpeta del producto:</p>
+<pre><code>Mi-Destellador/
+  Kit-IA-PCB/           Kit reutilizable
+  .pcb-kit/            Perfil y modelos
+  .agents/, .claude/, .gemini/, .codex/   Integraciones locales
+  .github/, .vscode/, .cursor/, .opencode/, .windsurf/   Clientes adicionales
+  hardware/            Fuentes KiCad
+  firmware/            Cuando corresponda
+  docs/project/        Requisitos
+  docs/decisions/      Decisiones y propuestas
+  docs/planning/       Plan, roadmap y handoff actual
+  docs/sessions/       Historial de cierres
+  docs/compliance/     Matriz de requisitos aplicables
+  docs/verification/   Pruebas y reportes
+  docs/manufacturing/  Proveedor, alternativas, caja y revisión
+  releases/            Candidatos y entregas
+  .pcb-local/          Entornos, backups y logs excluidos de Git
+</code></pre>
+<p>Para otro producto: otra carpeta, kit limpio y el mismo iniciador.
+Para mover/clonar: conservar docs/fuentes y repetir iniciador allí para recrear rutas y
+entornos. Git no respalda automáticamente en GitHub: elegí repositorio, preferentemente
+privado, e indicá al agente si querés configurarlo/subirlo. El iniciador no publica ni
+envía el diseño a terceros.</p>
+<h2 id="mantenimiento">Mantenimiento</h2>
+<p>El kit incorpora <a href="docs/uames.md">UAMES</a>: memoria local de experiencias con evidencia,
+recuperación por tarea, revisión de vigencia y propuestas de mejora. Complementa el
+historial del producto; los agentes consultan y capturan conocimiento según la entrada
+común. La memoria privada queda en <code>.uames</code>, fuera de Git, grafos y paquetes. No se
+sincroniza ni convierte aprendizajes en permisos. <a href="docs/development/2026-10-16-uames-closeout.md">Informe y límites</a>.</p>
+<ul>
+<li>Modelos por rol: .pcb-kit/models.json y repetir inicio para regenerar agentes.
+  <a href="rules/orchestration.md">Política de orquestación</a>.</li>
+<li><a href="docs/architecture.md">Arquitectura/compatibilidad</a>.</li>
+<li><a href="docs/clients.md">Detalle por cliente</a>.</li>
+<li><a href="CHANGELOG.md">Historial de versiones y cambios</a>.</li>
+<li><a href="README.html">Edición HTML de esta guía</a>, para abrir sin conexión.</li>
+<li><a href="docs/sources.md">Fuentes/versiones</a>.</li>
+<li><a href="docs/troubleshooting.md">Solución de problemas</a>.</li>
+<li>Tests: python -m unittest discover -s tests -v.</li>
+<li>Regenerar HTML: uv run --with Markdown==3.8.2 python scripts/render_readme.py.</li>
+<li>bootstrap.py restore muestra el plan; --execute restaura sólo archivos no cambiados.
+  Si el producto avanzó, se detiene para conservarlo; usar backups selectivos.</li>
+</ul><footer>Generado desde README.md. Las instrucciones y el contenido son los mismos; el Markdown es la fuente de mantenimiento.</footer></main></div><script>
+document.querySelectorAll('pre').forEach(pre=>{
+  const button=document.createElement('button');button.className='copy';button.type='button';button.textContent='Copiar';
+  button.addEventListener('click',async()=>{
+    const text=pre.querySelector('code').textContent;
+    try{await navigator.clipboard.writeText(text);button.textContent='Copiado';}
+    catch{const range=document.createRange();range.selectNodeContents(pre.querySelector('code'));const s=getSelection();s.removeAllRanges();s.addRange(range);button.textContent='Seleccionado';}
+    setTimeout(()=>button.textContent='Copiar',1800);
+  });pre.insertBefore(button,pre.firstChild);
+});
+</script></body></html>

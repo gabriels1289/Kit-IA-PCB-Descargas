@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "name": null,
+  "sourceUrl": null,
+  "verifiedAt": null,
+  "projectApproved": false,
+  "service": null,
+  "services": {"fabrication": null, "assembly": null, "componentSourcing": null},
+  "askedAtIntake": false,
+  "quantity": null,
+  "contact": {"email": null, "emailSource": null, "language": null, "languageSource": null, "maxAttachmentMB": null},
+  "request": {
+    "boardName": null,
+    "shipTo": null,
+    "specs": {"layers": null, "dimensionsMm": null, "thicknessMm": null, "material": null, "copper": null,
+              "surfaceFinish": null, "solderMask": null, "silkscreen": null},
+    "notes": {},
+    "order": {"quoteReference": null, "quoteDate": null, "quantity": null, "unitPrice": null, "total": null,
+              "currency": null, "leadTime": null, "authorizedBy": null, "authorizedAt": null,
+              "authorizedSha256": null}
+  },
+  "stackup": null,
+  "constraints": {},
+  "gerberLayers": [],
+  "bomMapping": {},
+  "positionMapping": {},
+  "openQuestions": [],
+  "notes": "Completar con las capacidades y condiciones actuales del proveedor elegido; no usar valores supuestos como verificados."
+}

@@ -1,0 +1,13 @@
+{
+  "weights": {"length": 1.0, "via": 5.0, "bend": 0.3, "segment": 0.1},
+  "clearanceMargin": 0.01,
+  "minGainMm": 0.05,
+  "maxLengthIncreaseMm": 0.0,
+  "rotationGainMm": 1.0,
+  "rotationGainTwoPadMm": 1.5,
+  "rotationGainMultiPadMm": 4.0,
+  "fixedRefs": [],
+  "uniformPenaltyMm": 2.5,
+  "protectedNets": [],
+  "planeNets": ["GND", "/GND"]
+}

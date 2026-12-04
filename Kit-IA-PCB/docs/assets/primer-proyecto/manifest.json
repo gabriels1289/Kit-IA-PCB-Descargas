@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-04",
+  "platform": "Windows x64",
+  "vscode": "1.149.0",
+  "playwright": "1.58.0",
+  "extensions": {
+    "openai.chatgpt": "26.1123.101703",
+    "anthropic.claude-code": "2.1.336"
+  },
+  "capture": "Real VS Code window, isolated profile, Playwright CDP",
+  "authenticated": false,
+  "mcpVerifiedInClient": false,
+  "fullDependencyInstall": false,
+  "bootstrapCommand": "python Kit-IA-PCB/scripts/bootstrap.py init --root . --providers codex,claude",
+  "files": {
+    "01-vscode-carpeta.png": "3342ff29354b492093497168e92c71e0110ce35a9bc1a30b99d42274244f91bc",
+    "02-codex-extension.png": "730e4cd1c7d607ddb50a118b9130938f7faf27f38d44361004a07dabbbf951fa",
+    "03-claude-extension.png": "06620a8c1dc8479026d1819a3de83d5242dbe6b8f3f7d2de0889bcb22114e594",
+    "04-terminal-preparacion.png": "2fd08d3df83c01c9bc10cc499ba6f21d19873ae7d1d2f2045c289c8446ad137b"
+  }
+}

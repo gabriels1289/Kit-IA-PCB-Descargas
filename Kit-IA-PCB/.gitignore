@@ -1,0 +1,22 @@
+.kit-cache/
+dist/
+**/__pycache__/
+*.pyc
+.pcb-local/
+.uames/
+**/.uames/
+.pcb-context/
+.code-review-graph/
+graphify-out/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.kicad_prl
+*.lck
+*-backups/
+docs/private/
+docs/sources/licensed/
+# Fuentes externas en la raíz (normas o apuntes en PDF): no se publican con el kit.
+/*.pdf

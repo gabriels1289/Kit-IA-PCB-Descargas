@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "note": "Cada límite lleva min, origin (norma|fabricante|datasheet|buena-practica) y source (documento o URL con fecha). Sin fuente no cuenta. Los valores de tablas IPC se copian sólo del texto autorizado, nunca de memoria.",
+  "limits": {
+    "minTrackMm": null,
+    "minClearanceMm": null,
+    "minHoleMm": null,
+    "minAnnularRingMm": null,
+    "minCopperEdgeMm": null,
+    "minHoleToHoleMm": null,
+    "minViaDiameterMm": null,
+    "minTextHeightMm": null,
+    "minTextThicknessMm": null,
+    "minSilkClearanceMm": null
+  },
+  "spacingByVoltage": [],
+  "example": {
+    "limits": {"minAnnularRingMm": {"min": 0.0, "origin": "fabricante", "source": "URL o documento, fecha de consulta", "family": "IPC-6012 o capacidad del fabricante", "revision": "a registrar", "conditions": "clase, capa, acabado"}},
+    "spacingByVoltage": [{"upToV": 0, "minMm": 0.0, "origin": "norma", "source": "IPC-2221 tabla, revisión y página"}]
+  }
+}

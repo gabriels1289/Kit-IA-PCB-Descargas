@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "note": "Perfiles de revisión, no comandos ejecutables ni certificación automática. El núcleo admite otros dominios.",
+  "domains": {
+    "software": {
+      "artifacts": ["fuentes", "reportes de pruebas", "benchmark"],
+      "validators": ["pruebas unitarias/integración", "análisis estático", "comparación reproducible"],
+      "acceptance": "Resultados reales, entorno/versiones y regresiones del área afectada.",
+      "critical": ["integridad de datos", "seguridad", "contratos de API"]
+    },
+    "pcb": {
+      "artifacts": ["esquema", "PCB", "datasheet exacto", "ERC/DRC", "revisión de pin/pad", "reportes físicos"],
+      "validators": ["pcb.py check", "revisión visual", "comparación datasheet/biblioteca", "simulación", "ensayo físico cuando corresponda"],
+      "acceptance": "Identificar componente/revisión, hashes del diseño y condiciones eléctricas, térmicas, mecánicas y de fabricación aplicables. Separar revisión, ERC/DRC, simulación, prototipo probado y aprobación para fabricar.",
+      "critical": ["aislamiento", "potencia", "temperatura", "EMI/EMC", "fabricante", "revisión especializada para alto riesgo"],
+      "limits": "ERC/DRC no demuestra seguridad, funcionamiento físico ni certificación IPC. No inventar parámetros ni valores universales."
+    },
+    "firmware": {
+      "artifacts": ["fuentes", "configuración MCU", "trazas", "reportes HIL"],
+      "validators": ["compilación", "tests", "análisis temporal", "HIL cuando disponible"],
+      "acceptance": "Arquitectura/MCU y datasheet exactos, periféricos, interrupciones/DMA, memoria, consumo y temporización bajo condiciones registradas.",
+      "critical": ["watchdog", "carreras", "actualización segura", "integración hardware"]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "maxChildren": 2,
+  "maxDepth": 1,
+  "selection": "role-and-risk; verify account availability before spawning; unavailable => inherit and report",
+  "roles": {
+    "documentacion": {
+      "description": "Reúne fuentes y prepara documentación a partir de hechos ya verificados.",
+      "maxTurns": 12,
+      "codex": {"model": "gpt-6.1-sol", "effort": "low"},
+      "claude": {"model": "haiku", "effort": "low"},
+      "gemini": {"model": "gemini-3-flash-preview", "effort": "low"}
+    },
+    "exploracion": {
+      "description": "Localiza archivos, componentes, flujos y documentos del proyecto; devuelve rutas y referencias, no volcados.",
+      "maxTurns": 12,
+      "codex": {"model": "gpt-6-luna", "effort": "low"},
+      "claude": {"model": "haiku", "effort": "low", "agentName": "Explore"},
+      "gemini": {"model": "gemini-3-flash-preview", "effort": "low"}
+    },
+    "investigacion": {
+      "description": "Consulta documentación oficial, datasheets públicos, normas y bibliotecas; compara alternativas con enlaces y versión consultada.",
+      "extra": "En búsquedas externas nunca pegues esquemas, BOM, netlists ni partes del diseño del producto; consulta solo por nombres públicos de componentes, normas o bibliotecas.",
+      "maxTurns": 16,
+      "codex": {"model": "gpt-6-luna", "effort": "low"},
+      "claude": {"model": "haiku", "effort": "low", "tools": "Read, Glob, Grep, WebSearch, WebFetch"},
+      "gemini": {"model": "gemini-3-flash-preview", "effort": "low"}
+    },
+    "ingenieria": {
+      "description": "Revisa cálculos, datasheets, conexiones, térmica y decisiones de diseño.",
+      "maxTurns": 24,
+      "codex": {"model": "gpt-6.1-sol", "effort": "high"},
+      "claude": {"model": "sonnet", "effort": "high"},
+      "gemini": {"model": "gemini-3.1-pro-preview", "effort": "high"}
+    },
+    "revision": {
+      "description": "Realiza una revisión independiente de diseño, normas aplicables y fabricación.",
+      "maxTurns": 24,
+      "codex": {"model": "gpt-6.1-sol", "effort": "high"},
+      "claude": {"model": "opus", "effort": "high"},
+      "gemini": {"model": "gemini-3.1-pro-preview", "effort": "high"}
+    }
+  }
+}

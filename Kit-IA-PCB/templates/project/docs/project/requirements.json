@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "name": null,
+  "description": null,
+  "status": "intake",
+  "requirements": [],
+  "openQuestions": [],
+  "agentAssumptions": [],
+  "userDecisions": [],
+  "ipcClass": null,
+  "hardware": {"schematic": null, "board": null},
+  "stages": {
+    "schematic": {"status": "pending", "approvedAt": null, "approvedBy": null, "note": null},
+    "components": {"status": "pending", "approvedAt": null, "approvedBy": null, "note": null},
+    "simulation": {"status": "pending", "approvedAt": null, "approvedBy": null, "note": null},
+    "pcb": {"status": "pending", "approvedAt": null, "approvedBy": null, "note": null},
+    "closeout": {"status": "pending", "approvedAt": null, "approvedBy": null, "note": null}
+  },
+  "acceptanceCriteria": [],
+  "exampleRecord": {
+    "id": "REQ-001",
+    "text": "Reemplazar por un requisito real y borrar este ejemplo",
+    "source": "user-or-agent",
+    "confirmed": false,
+    "verification": "Criterio observable, todavía no verificado"
+  }
+}

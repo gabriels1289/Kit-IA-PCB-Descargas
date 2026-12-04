@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-16",
+  "platform": "win32",
+  "python": "3.14.3",
+  "workspace": ".kit-cache/uames-acceptance-vgdn9qw1",
+  "kitVersion": "1.4.0",
+  "status": "passed",
+  "checks": [
+    "bootstrap dry-run and real init all providers",
+    "independent CLI persistence",
+    "domain negative case software/flutter",
+    "deduplication",
+    "conditions retained",
+    "Codex hook reminder",
+    "shared generated entries",
+    "reinitialization preserves memory/handoff",
+    "changed evidence excluded",
+    "auditable usage report"
+  ],
+  "comparison": {
+    "fixtureRelevantRecordsWithoutMemory": 0,
+    "fixtureRelevantRecordsWithMemory": 1,
+    "scope": "Memory retrieval only; no controlled agent behavior experiment."
+  },
+  "operations": [
+    {
+      "script": "bootstrap.py",
+      "arguments": [
+        "init",
+        "--providers",
+        "all",
+        "--dry-run"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.3648
+    },
+    {
+      "script": "bootstrap.py",
+      "arguments": [
+        "init",
+        "--providers",
+        "all"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.618
+    },
+    {
+      "script": "uames.py",
+      "arguments": [
+        "retrieve",
+        "--domain",
+        "pcb",
+        "--signal",
+        "footprints"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.198
+    },
+    {
+      "script": "uames.py",
+      "arguments": [
+        "init"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.1977
+    },
+    {
+      "script": "uames.py",
+      "arguments": [
+        "draft",
+        "--domain",
+        "pcb",
+        "--scope",
+        "project",
+        "--title",
+        "Fixture pin-pad review",
+        "--rule",
+        "Compare pin and pad numbering against the exact documented fixture before approval."
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.192
+    },
+    {
+      "script": "uames.py",
+      "arguments": [
+        "capture",
+        "--file",
+        ".uames/candidate.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.2086
+    },
+    {
+      "script": "uames.py",
+      "arguments": [
+        "transition",
+        "--id",
+        "L-b0bb679004e34f01b496e72b5e8fcc41",
+        "--state",
+        "validated",
+        "--revision",
+        "1",
+        "--reason",
+        "Compared expected and observed fixture",
+        "--evidence-file",
+        ".uames/evidence.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.2219
+    },
+    {
+      "script": "uames.py",
+      "arguments": [
+        "retrieve",
+        "--domain",
+        "pcb",
+        "--signal",
+        "footprints",
+        "--log"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.2131
+    },
+    {
+      "script": "uames.py",
+      "arguments": [
+        "retrieve",
+        "--domain",
+        "software",
+        "--signal",
+        "flutter"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.1982
+    },
+    {
+      "script": "uames.py",
+      "arguments": [
+        "capture",
+        "--file",
+        ".uames/candidate.json"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.1873
+    },
+    {
+      "script": "hooks.py",
+      "arguments": [
+        "--provider",
+        "codex",
+        "--event",
+        "SessionStart"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.1986
+    },
+    {
+      "script": "bootstrap.py",
+      "arguments": [
+        "init",
+        "--providers",
+        "all",
+        "--dry-run"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.6413
+    },
+    {
+      "script": "bootstrap.py",
+      "arguments": [
+        "init",
+        "--providers",
+        "all"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.4008
+    },
+    {
+      "script": "uames.py",
+      "arguments": [
+        "retrieve",
+        "--domain",
+        "pcb",
+        "--signal",
+        "footprints"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.2268
+    },
+    {
+      "script": "uames.py",
+      "arguments": [
+        "audit"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.2128
+    },
+    {
+      "script": "uames.py",
+      "arguments": [
+        "usage",
+        "--id",
+        "L-b0bb679004e34f01b496e72b5e8fcc41",
+        "--artifact",
+        "docs/verification/uames-fixture.json",
+        "--result",
+        "applied",
+        "--explanation",
+        "Fixture case exercised the recorded comparison step."
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.1953
+    },
+    {
+      "script": "uames.py",
+      "arguments": [
+        "metrics"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.1866
+    }
+  ],
+  "metrics": {
+    "states": {
+      "validated": 1
+    },
+    "kinds": {
+      "learning": 1
+    },
+    "eventsInWindow": 4,
+    "retrieved": 1,
+    "usageReports": {
+      "applied": 1
+    },
+    "tokens": null,
+    "causalBenefit": null,
+    "note": "Eventos acotados; uso declarado con evidencia, no causalidad ni tokens medidos."
+  },
+  "notValidated": [
+    "authenticated client sessions",
+    "live MCP tools",
+    "physical hardware",
+    "longitudinal agent efficacy",
+    "Python 3.11 runtime",
+    "Linux/macOS runtime"
+  ]
+}
